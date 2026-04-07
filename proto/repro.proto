@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package repro;
+
+option go_package = "example.com/gf-bug-re-prod/proto;repro";
+
+service ReproService {
+  rpc ListNames(ListNamesReq) returns (ListNamesRes);
+}
+
+message ListNamesReq {
+  repeated string names = 1;
+}
+
+message ListNamesRes {
+  repeated string parsed_names = 1;
+  repeated string raw_query_names = 2;
+  string get_query_value = 3;
+}
